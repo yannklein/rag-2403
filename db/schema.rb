@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_29_073436) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_083133) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vector"
@@ -37,9 +37,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_29_073436) do
     t.index ["tool_call_id"], name: "index_messages_on_tool_call_id"
   end
 
-# Could not dump table "products" because of following StandardError
-#   Unknown type 'vector(1536)' for column 'embedding'
-
+  create_table "products", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.vector "embedding", limit: 1536
+    t.string "name"
+    t.integer "price"
+    t.datetime "updated_at", null: false
+  end
 
   create_table "tool_calls", force: :cascade do |t|
     t.text "arguments"
